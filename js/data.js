@@ -71,16 +71,16 @@ const SITE = {
   //   clips are from https://lightchaserx.github.io/.
   publications: [
     {
-      title: "AlayaCrafter: An Agent-First 3D Stack for Programmable Worlds",
+      title: "MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds",
       publicationDate: "2026-10-12", // First project-page publication; formal paper date not announced.
       authors: "Yonghao Yu, Ruihan Yu, Sho Kuno, Muyao Niu, Yu-Ju Tsai, Zheng-Hui Huang, Fengbo Lan, Guixu Lin, Runyi Li, Chuanhao Li, Ming-Hsuan Yang, Kaipeng Zhang, Zhixiang Wang",
       venue: "arXiv",
       year: 2026,
-      media: { type: "video", src: "paper/project26_alayacrafter/preview.mp4" },
+      media: { type: "video", src: "paper/project26_meshaxiom/preview.mp4" },
       links: [
-        { label: "Project", href: "https://alaya-lab.github.io/AlayaCrafter/" },
-        { label: "Assets", href: "https://alaya-lab.github.io/AlayaCrafter/space-kit.html" },
-        // The announced code repository is not public yet.
+        { label: "Project", href: "https://alaya-lab.github.io/MeshAxiom/" },
+        { label: "Code", href: "https://github.com/AlayaLab/MeshAxiom", stars: true },
+        { label: "Models", href: "https://huggingface.co/AlayaLab/MeshAxiom-Base" },
       ],
     },
     {
