@@ -171,6 +171,8 @@ main { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
 /* Keep the full frame visible in video previews in both publication lists. */
 .pub__thumb--video { aspect-ratio: 16 / 9; }
 .pub__thumb--video video { object-fit: contain; }
+.pub__thumb--image { aspect-ratio: 16 / 9; }
+.pub__thumb--image img { object-fit: cover; }
 
 /* image compare: output fades in on hover */
 .pub__thumb--compare .pub__img-out {

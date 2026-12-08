@@ -76,6 +76,9 @@ function thumbHTML(media, title) {
       "</div>"
     );
   }
+  if (media.type === "image") {
+    return `<div class="pub__thumb pub__thumb--image"><img src="${media.src}" alt="${title}" loading="lazy"></div>`;
+  }
   if (media.type === "compare") {
     const pairs = media.pairs || [{ input: media.input, output: media.output }];
     const grid = pairs.length > 1;

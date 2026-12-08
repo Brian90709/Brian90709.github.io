@@ -65,11 +65,26 @@ const SITE = {
   //   media    — optional demo thumbnail shown before the paper:
   //                { type: "video",   src: "paper/.../clip.mp4" }            (plays on hover)
   //                Add startTime (seconds) to skip an opening title in the preview.
+  //                { type: "image",   src: "paper/.../preview.jpg" }         (static image)
   //                { type: "compare", input: "...", output: "..." }          (input → output on hover)
   //                { type: "compare", pairs: [{input,output}, ...] }         (several side by side)
   //   Both publication lists use the same media. The five selected papers' preview.mp4
   //   clips are from https://lightchaserx.github.io/.
   publications: [
+    {
+      title: "Sprint3D: Accelerating End-to-End 3D Asset Generation through Pipeline Optimization",
+      publicationDate: "2026-11-12", // https://arxiv.org/abs/2611.16701
+      authors: "Sho Kuno, Ruihan Yu, Yonghao Yu, Guixu Lin, Lian Fu, Muyao Niu, Yu-Ju Tsai, Zheng-Hui Huang, Yi-Chuan Huang, Siqi Yang, Fengbo Lan, Erwin Wu, Kaipeng Zhang, Zhixiang Wang",
+      venue: "arXiv",
+      year: 2026,
+      media: { type: "image", src: "paper/project26_sprint3d/preview.jpg" },
+      links: [
+        { label: "Project", href: "https://alaya-lab.github.io/sprint3d/" },
+        { label: "arXiv", href: "https://arxiv.org/abs/2611.16701" },
+        { label: "Code", href: "https://github.com/AlayaLab/sprint3d", stars: true },
+        { label: "Models", href: "https://huggingface.co/AlayaLab/sprint3d" },
+      ],
+    },
     {
       title: "MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds",
       publicationDate: "2026-10-12", // First project-page publication; formal paper date not announced.
