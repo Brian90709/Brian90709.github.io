@@ -134,8 +134,11 @@ function pubHTML(p, me, links) {
 }
 
 /* ----- generate + inject ------------------------------------------------ */
-const allPublications = [...(SITE.publications || [])].sort((a, b) =>
-  (b.publicationDate || String(b.year)).localeCompare(a.publicationDate || String(a.year))
+// Pinned papers come first (in source order); the rest are sorted newest first.
+const allPublications = [...(SITE.publications || [])].sort(
+  (a, b) =>
+    (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) ||
+    (b.publicationDate || String(b.year)).localeCompare(a.publicationDate || String(a.year))
 );
 const pubs = allPublications.map((p) => pubHTML(p, SITE.me, SITE.authorLinks)).join("\n");
 const selectedPublications = (SITE.publications || []).filter((p) => p.selected);

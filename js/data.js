@@ -48,12 +48,13 @@ const SITE = {
   },
 
   /* ------------------------- Publications -------------------------------- */
-  // All Publications is sorted by publicationDate; source order controls Selected Publications.
+  // All Publications is sorted by publicationDate (pinned papers first); source order controls Selected Publications.
   // Dates use the first arXiv submission where available, otherwise the proceedings date.
   // Projects without a published paper use their project page's first publication date.
   // Fields:
   //   title    — paper title
   //   selected — include in Selected Publications, in the same order as this array
+  //   pinned   — optional; show at the top of All Publications regardless of date
   //   authors  — full author string (your name is auto-bolded; use * for equal contrib)
   //   venue    — conference / journal
   //   year     — used for grouping/badges
@@ -87,6 +88,7 @@ const SITE = {
     },
     {
       title: "MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds",
+      pinned: true,
       publicationDate: "2026-10-12", // First project-page publication; formal paper date not announced.
       authors: "Yonghao Yu, Ruihan Yu, Sho Kuno, Muyao Niu, Yu-Ju Tsai, Zheng-Hui Huang, Fengbo Lan, Guixu Lin, Runyi Li, Chuanhao Li, Ming-Hsuan Yang, Kaipeng Zhang, Zhixiang Wang",
       venue: "arXiv",
