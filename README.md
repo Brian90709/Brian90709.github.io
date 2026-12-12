@@ -53,7 +53,7 @@ publication date. Entries with the same date retain their source order.
 When the paper's publication date is not yet available, use the first project-page
 publication date as a provisional sorting date.
 
-To change the header links (Email, GitHub, LinkedIn) or the intro, edit `index.html` directly.
+To change the header links (Email, Google Scholar, GitHub, LinkedIn) or the intro, edit `index.html` directly.
 
 > **Why the build step?** Search engines index the *served* HTML most reliably. Rendering
 > content with client-side JS hides paper titles from the initial crawl, so `build.js`
