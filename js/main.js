@@ -3,8 +3,7 @@
  *
  *  The page content (publications) is STATIC HTML, pre-rendered from
  *  js/data.js by build.js — so search engines see it without running JS.
- *  This file only adds behavior on top: GitHub star counts,
- *  hover-to-play demo videos, and the footer year.
+ *  This file adds list navigation, media previews and GitHub star counts.
  *
  *  To change content: edit js/data.js, then run `node build.js`.
  * ========================================================================== */
@@ -14,13 +13,78 @@
 
   const $ = (sel) => document.querySelector(sel);
 
-  /* ---------------- Hover-to-play demo videos -------------------------- */
-  function initVideoHover() {
-    document.querySelectorAll(".pub__thumb--video video").forEach((v) => {
-      v.muted = true;
-      const thumb = v.closest(".pub__thumb--video") || v.parentElement;
-      thumb.addEventListener("mouseenter", () => { v.play().catch(() => {}); });
-      thumb.addEventListener("mouseleave", () => { v.pause(); v.currentTime = Number(v.dataset.previewStart || 0); });
+  function initPublicationLists() {
+    const nav = $(".research nav");
+    const links = Array.from(nav.querySelectorAll("a"));
+    const sections = links.map(link => $(link.hash));
+    sections.forEach(section => { section.querySelector(".section__title").hidden = true; });
+
+    function select(hash) {
+      const current = links.find(link => link.hash === hash) || links[0];
+      links.forEach((link, i) => {
+        const active = link === current;
+        if (active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+        sections[i].hidden = !active;
+        if (!active) sections[i].querySelectorAll("video").forEach(v => v.pause());
+      });
+    }
+    nav.hidden = false;
+    select(location.hash);
+    links.forEach(link => link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.hasAttribute("aria-current")) return;
+      history.pushState(null, "", link.hash);
+      select(link.hash);
+    }));
+    window.addEventListener("hashchange", () => {
+      if (!location.hash || links.some(link => link.hash === location.hash)) select(location.hash);
+    });
+  }
+
+  function initMediaPreviews() {
+    const hover = matchMedia("(hover: hover)");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    document.querySelectorAll(".pub__thumb--video, .pub__thumb--compare").forEach(thumb => {
+      const v = thumb.querySelector("video");
+      const title = thumb.closest(".pub").querySelector(".pub__title").textContent;
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "preview-toggle";
+      toggle.setAttribute("aria-label", (v ? "Video preview of " : "Show result for ") + title);
+      toggle.setAttribute("aria-pressed", "false");
+      thumb.appendChild(toggle);
+
+      function show(active) {
+        toggle.setAttribute("aria-pressed", String(active));
+      }
+      function preview(active) {
+        if (!v) return show(active);
+        if (active) v.play().catch(() => {});
+        else v.pause();
+      }
+      if (v) {
+        v.muted = true;
+        v.addEventListener("play", () => {
+          document.querySelectorAll("video").forEach(other => {
+            if (other !== v && !other.paused) other.pause();
+          });
+          show(true);
+        });
+        v.addEventListener("pause", () => show(false));
+      }
+      toggle.addEventListener("click", () => preview(v ? v.paused : toggle.getAttribute("aria-pressed") !== "true"));
+      // Touch browsers can also fire mouse events when a thumbnail scrolls into view.
+      const canHover = event => hover.matches && event.pointerType === "mouse" && !reducedMotion.matches;
+      thumb.addEventListener("pointerenter", event => {
+        if (canHover(event)) preview(true);
+      });
+      thumb.addEventListener("pointerleave", event => {
+        if (!canHover(event)) return;
+        preview(false);
+        if (v) v.currentTime = Number(v.dataset.previewStart || 0);
+      });
     });
   }
 
@@ -75,7 +139,8 @@
 
   /* --------------------------- init ------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
-    initVideoHover();
+    initPublicationLists();
+    initMediaPreviews();
     initGhStars();
     const yr = $("#year");
     if (yr && !yr.textContent.trim()) yr.textContent = new Date().getFullYear();
