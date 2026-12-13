@@ -285,14 +285,14 @@ const SITE = {
   experience: [
     {
       role: "Research Intern",
-      org: "Shanda AI Research Tokyo",
+      org: "Alaya Lab",
       detail: "Rendering Algorithms",
       place: "Tokyo, Japan",
       period: "Mar 2026 – present",
     },
     {
       role: "Research Intern",
-      org: "Shanda AI Research Tokyo",
+      org: "Alaya Lab",
       detail: "Rendering Algorithms",
       place: "Shanghai, China",
       period: "Dec 2025 – Mar 2026",
