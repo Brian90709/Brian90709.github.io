@@ -193,8 +193,8 @@ main, .footer { width: min(950px, 100% - 80px); margin-inline: auto; }
   cursor: pointer;
 }
 .preview-toggle:focus-visible { outline: 3px solid white; outline-offset: -5px; }
-.preview-toggle::before {
-  content: "";
+.pub__thumb--compare .preview-toggle::after {
+  content: "↔";
   position: absolute;
   left: 10px;
   bottom: 10px;
@@ -202,29 +202,6 @@ main, .footer { width: min(950px, 100% - 80px); margin-inline: auto; }
   height: 26px;
   border-radius: 50%;
   background: #14120fb3;
-}
-.preview-toggle::after {
-  content: "";
-  position: absolute;
-  left: 20px;
-  bottom: 18px;
-  border: 5px solid transparent;
-  border-left: 8px solid currentColor;
-}
-.preview-toggle[aria-pressed="true"]::after {
-  left: 19px;
-  border: solid currentColor;
-  border-width: 0 3px;
-  width: 3px;
-  height: 10px;
-}
-.pub__thumb--compare .preview-toggle::after {
-  content: "↔";
-  left: 10px;
-  bottom: 10px;
-  width: 26px;
-  height: 26px;
-  border: 0;
   font: 16px/26px sans-serif;
 }
 .footer {
