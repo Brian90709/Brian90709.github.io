@@ -119,8 +119,8 @@ const SITE = {
       selected: true,
       publicationDate: "2026-09-09",
       authors: "Zheng-Hui Huang*, Guixu Lin*, Jiacheng Lin, Yi-Chuan Huang, Ruihan Yu, Muyao Niu, Siqi Yang, Yu-Lun Liu, Yung-Yu Chuang, Kaipeng Zhang, Zhixiang Wang",
-      venue: "arXiv",
-      year: 2026,
+      venue: "ICLR",
+      year: 2027,
       media: { type: "video", src: "paper/arxiv26_pwm/preview.mp4" },
       links: [
         { label: "Project", href: "https://alaya-lab.github.io/pwm/" },
@@ -163,8 +163,8 @@ const SITE = {
       title: "EditHero: A Benchmark for Long-Horizon Part-Level 3D Editing and Vibe Modeling",
       publicationDate: "2026-10-01",
       authors: "Ruihan Yu*, Yu-Ju Tsai*, Muyao Niu, Runyi Li, Lian Fu, Hanqing Liu, Zheng-Hui Huang, Yonghao Yu, Sho Kuno, Ming-Hsuan Yang, Kaipeng Zhang, Zhixiang Wang",
-      venue: "arXiv",
-      year: 2026,
+      venue: "ICLR",
+      year: 2027,
       media: { type: "video", src: "paper/arxiv26_edithero/edithero.mp4" },
       links: [
         { label: "Project", href: "https://alaya-lab.github.io/EditHero/" },
@@ -178,8 +178,8 @@ const SITE = {
       title: "WorldSculpt: Generating Compositional Worlds from Grounded Videos",
       publicationDate: "2026-09-04",
       authors: "Muyao Niu, Jixuan He, Ruihan Yu, Lian Fu, Yonghao Yu, Zheng-Hui Huang, Yifan Zhan, Fengbo Lan, Yongtao Ge, Yinqiang Zheng, Kaipeng Zhang, Zhixiang Wang",
-      venue: "arXiv",
-      year: 2026,
+      venue: "ICLR",
+      year: 2027,
       media: { type: "video", src: "paper/arxiv26_worldsculpt/worldsculpt.mp4" },
       links: [
         { label: "Project", href: "https://alaya-lab.github.io/WorldSculpt/" },
